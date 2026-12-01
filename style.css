@@ -56,6 +56,11 @@
     row-gap: 20px;
     flex-wrap: wrap;
 }
-.hstack {
-    width: 40%;
+.search-item {
+    width: 50px;
+    height: 40px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    
 }
