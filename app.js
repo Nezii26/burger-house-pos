@@ -18,3 +18,17 @@ function login(){
 
 
 }
+
+function billCalculate(getitem){
+    let card = getitem.closest(".card");
+
+    let name = card.querySelector(".item-name").innerText;
+    let itemId = card.querySelector(".item-id").innerText;
+    let price = Number(card.querySelector(".price").innerText);
+
+    console.log(name);
+    console.log(itemId);
+    console.log(price);
+    
+    
+}
