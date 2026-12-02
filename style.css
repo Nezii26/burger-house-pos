@@ -1,83 +1,127 @@
 
-.reg-html{
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
     font-family: Arial, sans-serif;
-    background: rgb(8, 11, 59);
-    height: 100vh;
+    background: #f4f4f4;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.bg-1 {
+    background: #112343;
+}
+
+.navbar {
+    padding: 15px 25px;
+}
+
+.navbar-brand {
+    font-size: 24px;
+    font-weight: bold;
+    color: white !important;
+}
+
+.nav-link {
+    color: white !important;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.nav-link:hover {
+    color: #FFAD42 !important;
+}
+
+
+/* ================= LOGIN PAGE ================= */
+
+.reg-html {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    background: #17243A;
 }
 
 .login {
-    width: 500px;
-    padding: 20px;
+    width: 350px;
+    padding: 30px;
     background: white;
-    border-radius: 15px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
 
 .application {
-   
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+    gap: 15px;
 }
 
+.application input[type="text"],
+.application input[type="password"] {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.application input:focus {
+    border-color: #243b55;
+}
 
 .application input[type="button"] {
-    
     background: #243b55;
     border-radius: 5px;
     color: white;
     font-weight: bold;
     transition: 0.3s;
-    padding: 8px;
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
 }
 
-.input-btn{
+.application input[type="button"]:hover {
+    background: #FFAD42;
+    color: #17243A;
+}
+
+.input-btn {
     display: flex;
     justify-content: center;
 }
-.input{
+
+.input {
     display: flex;
     flex-direction: column;
     padding: 20px;
     gap: 20px;
 }
-/* ====================home html======================= */
 
-.cards {
-    display: flex;
-    padding: 40px;
-    column-gap: 15px;
-    row-gap: 20px;
-    flex-wrap: wrap;
+
+/* ================= HOME PAGE ================= */
+
+.home-body {
+    background: #f4f4f4;
 }
-.search-item {
-    width: 50px;
-    height: 40px;
-    padding: 10px;
-    display: flex;
-    gap: 10px;
-    
-}
-.add-btn {
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    gap: 15px;
-    height: 10%;
-    padding: 50px;
-    margin: 50%;
-    border-radius: 12px;
-}
+
+
+/* ================= BANNER ================= */
+
 .banner-card {
     position: relative;
+    width: 100%;
     height: 450px;
     overflow: hidden;
+    border: none;
+    border-radius: 0;
+    margin-bottom: 30px;
 }
 
 .banner-card .card-img {
@@ -87,52 +131,312 @@
 }
 
 .banner-card .card-img-overlay {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 35px;
+    padding: 30px;
     background: rgba(0, 0, 0, 0.45);
 }
+
+
+/* ================= BANNER CONTENT ================= */
 
 .banner-content {
     color: white;
 }
 
+.banner-content h1 {
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.banner-content p {
+    font-size: 17px;
+    color: white;
+}
+
+
+/* ================= ADD BUTTONS ================= */
+
+.add-btn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    margin: 0;
+}
+
+.add-btn a {
+    background: #FFAD42;
+    color: #17243A;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.add-btn a:hover {
+    background: white;
+    color: #17243A;
+    transform: translateY(-3px);
+}
+
+
+/* ================= DASHBOARD ================= */
+
 .dashboard-cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
+    width: 100%;
 }
 
 .dash-card {
-    background: rgba(20, 30, 45, 0.85);
+    background: rgba(20, 30, 45, 0.9);
     color: white;
     padding: 12px;
     border-radius: 10px;
     text-align: center;
+    transition: 0.3s;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    background: #243b55;
 }
 
 .dash-card h2 {
     color: #FFAD42;
     font-size: 28px;
+    font-weight: bold;
     margin: 5px;
 }
 
 .dash-card p {
     margin: 5px;
+    color: white;
 }
 
 .dash-card a {
     color: #FFAD42;
     text-decoration: none;
+    font-weight: bold;
 }
 
-@media(max-width: 768px) {
+.dash-card a:hover {
+    color: white;
+}
+
+
+/* ================= MENU SECTION ================= */
+
+.menu-section {
+    padding: 20px 35px;
+}
+
+.menu-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.menu-heading h2 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #17243A;
+}
+
+.menu-heading p {
+    color: #777;
+}
+
+
+/* ================= CATEGORY TITLE ================= */
+
+.category-title {
+    color: #0e2142;
+    font-weight: bold;
+    margin: 30px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FFAD42;
+}
+
+
+/* ================= ITEM CARDS ================= */
+
+.cards {
+    display: flex;
+    padding: 10px 0 30px;
+    column-gap: 20px;
+    row-gap: 25px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.cards .card {
+    width: 230px;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.cards .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+}
+
+.cards .card-img-top {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.cards .card-body {
+    padding: 15px;
+    text-align: center;
+}
+
+.cards .card-body h4 {
+    font-size: 17px;
+    font-weight: bold;
+    color: #17243A;
+    min-height: 40px;
+}
+
+.cards .card-body p {
+    color: #777;
+    margin-bottom: 8px;
+}
+
+.cards .card-body h5 {
+    color: #17243A;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.item-name {
+    color: #17243A;
+}
+
+.item-id {
+    color: #777;
+}
+
+
+/* ================= ADD TO CART BUTTON ================= */
+
+.cart-btn {
+    width: 100%;
+    padding: 10px;
+    background: #17243A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-btn:hover {
+    background: #FFAD42;
+    color: #17243A;
+}
+
+
+/* ================= SEARCH ================= */
+
+.search-item {
+    width: auto;
+    height: 40px;
+    display: flex;
+    gap: 10px;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 768px) {
+
+    .banner-card {
+        height: 570px;
+    }
+
+    .banner-card .card-img-overlay {
+        padding: 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .dash-card {
+        padding: 8px;
+    }
+
+    .dash-card h2 {
+        font-size: 23px;
+    }
+
+    .add-btn {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .add-btn a {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .menu-section {
+        padding: 15px;
+    }
+
+    .cards {
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .banner-card {
+        height: 620px;
+    }
+
+    .banner-content h1 {
+        font-size: 23px;
+    }
+
+    .banner-content p {
+        font-size: 14px;
+    }
+
     .dashboard-cards {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .banner-card {
-        height: 550px;
+    .dash-card h2 {
+        font-size: 20px;
     }
+
+    .dash-card p {
+        font-size: 12px;
+    }
+
+    .cards .card {
+        width: 100%;
+    }
+
 }
