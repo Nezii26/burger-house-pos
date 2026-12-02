@@ -12,10 +12,10 @@
 </head>
 
 <body class="home-body">
-
+<!-- //nav bar -->
     <nav class="navbar md:navbar-expand bg-1" data-bs-theme="dark">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">Dark navbar</a>
+            <a class="navbar-brand" href="home.html">Home</a>
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
                 data-bs-target="#navbarDarkDrawer" aria-controls="navbarDarkDrawer" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>
@@ -28,16 +28,16 @@
                 <div class="drawer-body mb-2 md:mb-0">
                     <ul class="nav navbar-nav me-auto">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Customer</a>
+                            <a class="nav-link active" aria-current="page" href="customer.html">Customer</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Menu</a>
+                            <a class="nav-link active" aria-current="page" href="item.html">Items</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Order</a>
+                            <a class="nav-link active" aria-current="page" href="order.html">Order</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="#">Bill</a>
+                            <a class="nav-link active" aria-current="page" href="bill.html">Bill</a>
                         </li>
                     </ul>
                     <form class="search-item hstack gap-2" role="search">
@@ -50,19 +50,57 @@
             </dialog>
         </div>
     </nav>
+    <br><br>
 
-    <section>
-        <div class="card theme-inverse">
-            <img src="..." class="card-img" alt="...">
-            <div class="card-img-overlay">
-                <h4 class="card-title">Card title</h4>
-                <p class="card-text">This is a wider card with supporting text below as a natural lead-in to additional
-                    content. This content is a little bit longer.</p>
-                <p class="card-text"><small>Last updated 3 mins ago</small></p>
+
+
+
+
+    <!-- //banner -->
+    <div class="card theme-inverse banner-card">
+    <img src="img/banner (2).jpg" class="card-img" alt="Burger Banner">
+
+    <div class="card-img-overlay">
+
+        <div class="banner-content">
+            <h1>Welcome to Burger House 🍔</h1>
+            <p>Manage your Burger Shop Easily</p>
+
+            <div class="add-btn">
+                <button><a href="item.html">Add Item</a></button>
+                <button><a href="customer.html">Add Customer</a></button>
+                <button><a href="order.html">Place Order</a></button>
             </div>
         </div>
-    </section>
 
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+
+            <div class="dash-card">
+                <h2 id="itemCount">0</h2>
+                <p>Total Items</p>
+            </div>
+
+            <div class="dash-card">
+                <h2 id="customerCount">0</h2>
+                <p>Total Customers</p>
+            </div>
+
+            <div class="dash-card">
+                <h2 id="orderCount">0</h2>
+                <p>Total Orders</p>
+            </div>
+
+            <div class="dash-card">
+                <h2 id="cartCount">0</h2>
+                <p>Cart Items</p>
+                <a href="bill.html">View Bill →</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- // item cards -->
     <section class="cards flex-row">
         <div>
             <section class="card" style="max-width: 320px">
