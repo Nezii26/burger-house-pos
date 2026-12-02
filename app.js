@@ -317,3 +317,154 @@ function displayMenu() {
 displayItems();
 displayMenu();
 updateDashboard();
+
+/* ================= CUSTOMER MANAGEMENT ================= */
+
+// GET CUSTOMERS
+
+function getCustomers() {
+
+    let customers = JSON.parse(localStorage.getItem("customers"));
+
+    if (customers === null) {
+        customers = [];
+        localStorage.setItem("customers", JSON.stringify(customers));
+    }
+
+    return customers;
+}
+
+
+// SAVE CUSTOMER
+
+function saveCustomer() {
+
+    let id = document.getElementById("cusId").value.trim();
+    let name = document.getElementById("cusName").value.trim();
+    let phone = document.getElementById("cusPhone").value.trim();
+    let address = document.getElementById("cusAddress").value.trim();
+
+    // Validation
+
+    if (id === "" || name === "" || phone === "" || address === "") {
+
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let customers = getCustomers();
+
+    // Check duplicate ID
+
+    let exists = customers.some(function(customer) {
+        return customer.id.toLowerCase() === id.toLowerCase();
+    });
+
+    if (exists) {
+
+        alert("Customer ID already exists!");
+        return;
+    }
+
+    // Create customer object
+
+    let customer = {
+        id: id,
+        name: name,
+        phone: phone,
+        address: address
+    };
+
+    // Add customer
+
+    customers.push(customer);
+
+    localStorage.setItem("customers", JSON.stringify(customers));
+
+    alert("Customer Added Successfully!");
+
+    clearCustomer();
+
+    displayCustomers();
+
+    updateDashboard();
+}
+
+
+// DISPLAY CUSTOMERS
+
+function displayCustomers() {
+
+    let customers = getCustomers();
+
+    let table = document.getElementById("customerTable");
+
+    if (!table) return;
+
+    table.innerHTML = "";
+
+    customers.forEach(function(customer, index) {
+
+        table.innerHTML += `
+            <tr>
+
+                <td>${customer.id}</td>
+
+                <td>${customer.name}</td>
+
+                <td>${customer.phone}</td>
+
+                <td>${customer.address}</td>
+
+                <td>
+                    <button class="delete-btn"
+                        onclick="deleteCustomer(${index})">
+                        Delete
+                    </button>
+                </td>
+
+            </tr>
+        `;
+    });
+}
+
+
+// DELETE CUSTOMER
+
+function deleteCustomer(index) {
+
+    let customers = getCustomers();
+
+    if (!confirm("Do you want to delete this customer?")) {
+        return;
+    }
+
+    customers.splice(index, 1);
+
+    localStorage.setItem("customers", JSON.stringify(customers));
+
+    displayCustomers();
+
+    updateDashboard();
+}
+
+
+// CLEAR CUSTOMER FORM
+
+function clearCustomer() {
+
+    document.getElementById("cusId").value = "";
+    document.getElementById("cusName").value = "";
+    document.getElementById("cusPhone").value = "";
+    document.getElementById("cusAddress").value = "";
+
+}
+
+
+// CUSTOMER PAGE LOAD
+
+if (document.getElementById("customerTable")) {
+
+    displayCustomers();
+
+}

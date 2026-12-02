@@ -529,3 +529,71 @@ body {
         padding: 15px;
     }
 }
+/* CUSTOMER PAGE */
+
+.page-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+.page-container h2 {
+    color: white;
+    font-weight: bold;
+}
+
+.page-container p {
+    color: #bfc8d4;
+}
+
+.form-card,
+.table-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.form-card h4,
+.table-card h4 {
+    color: #243b55;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.form-card label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.save-btn,
+.delete-btn {
+    border: none;
+    padding: 9px 20px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save-btn {
+    background: #243b55;
+    margin-top: 20px;
+}
+
+.save-btn:hover {
+    background: #e67e22;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.delete-btn:hover {
+    background: #b02a37;
+}
+
+.table-card table {
+    margin-top: 15px;
+}h
