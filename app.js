@@ -131,25 +131,6 @@ updateDashboard();
 
 /* ================= DEFAULT ITEMS ================= */
 
-let defaultItems = [
-    {id:"B001", name:"Classic Cheese Burger", category:"Burger", price:1290, image:"img/B001.jpg"},
-    {id:"B002", name:"Spicy Jalapeno Smash", category:"Burger", price:1150, image:"img/B002.jpg"},
-    {id:"B003", name:"Smoky BBQ Bacon", category:"Burger", price:1450, image:"img/B003.jpg"},
-    {id:"B004", name:"Truffle Mushroom Swiss", category:"Burger", price:1800, image:"img/B004.jpg"},
-    {id:"B005", name:"Crispy Buffalo Chicken", category:"Burger", price:2350, image:"img/B005.jpg"},
-    {id:"B006", name:"Hawaiian Teriyaki", category:"Burger", price:1650, image:"img/B006.jpg"},
-    {id:"B007", name:"Mediterranean Falafel", category:"Burger", price:1700, image:"img/B007.jpg"},
-
-    {id:"D001", name:"Cola", category:"Drinks", price:500, image:"img/D001.jpg"},
-    {id:"D002", name:"Ice Tea", category:"Drinks", price:450, image:"img/D002.jpg"},
-    {id:"D003", name:"Hot Tea", category:"Drinks", price:350, image:"img/D003.jpg"},
-    {id:"D004", name:"Lemon Juice", category:"Drinks", price:450, image:"img/D004.jpg"},
-    {id:"D005", name:"Water Bottle", category:"Drinks", price:500, image:"img/D005.jpg"},
-
-    {id:"F001", name:"Peri-Peri Fries", category:"Fries", price:1200, image:"img/F001.jpg"},
-    {id:"F002", name:"Loaded Cheese Fries", category:"Fries", price:1500, image:"img/F002.jpg"},
-    {id:"F003", name:"Classic French Fries", category:"Fries", price:950, image:"img/F003.jpg"}
-];
 
 
 /* ================= GET ITEMS ================= */
