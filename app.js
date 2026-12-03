@@ -1,5 +1,5 @@
 
-/* ================= LOGIN ================= */
+/* Login */
 
 function login() {
     let userName = document.getElementById("username").value;
@@ -13,24 +13,22 @@ function login() {
 }
 
 
-/* ================= CART ================= */
+/* Cart */
 
 function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
 
-// ADD TO CART
+// Add to cart
 
 function billCalculate(getitem) {
-    let card = getitem.closest(".card");
 
+    let card = getitem.closest(".card");
     let name = card.querySelector(".item-name").innerText;
     let itemId = card.querySelector(".item-id").innerText;
     let price = Number(card.querySelector(".price").innerText);
-
     let cart = getCart();
-
     let existingItem = cart.find(item => item.id === itemId);
 
     if (existingItem) {
@@ -45,14 +43,13 @@ function billCalculate(getitem) {
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
-
     updateDashboard();
 
     alert(name + " Added to Cart!");
 }
 
 
-/* ================= DASHBOARD ================= */
+/* ===========Dashboard ================= */
 
 function updateDashboard() {
 
@@ -84,9 +81,9 @@ function updateDashboard() {
 }
 
 
-/* ================= ITEM MANAGEMENT ================= */
+/* ===========Item Manage================================================= */
 
-// GET ITEMS
+// Get item
 
 function getItems() {
 
@@ -101,7 +98,7 @@ function getItems() {
 }
 
 
-// SAVE ITEM
+// Save item
 
 function saveItem() {
 
@@ -124,7 +121,6 @@ function saveItem() {
     }
 
     let items = getItems();
-
     let exists = items.some(function (item) {
         return item.id.toLowerCase() === id.toLowerCase();
     });
@@ -153,7 +149,6 @@ function saveItem() {
     };
 
     items.push(item);
-
     localStorage.setItem("items", JSON.stringify(items));
 
     alert("Item Added Successfully!");
@@ -164,18 +159,15 @@ function saveItem() {
 }
 
 
-// DISPLAY ITEMS IN TABLE
+// Display item in table
 
 function displayItems() {
 
     let items = getItems();
-
     let table = document.getElementById("itemTable");
 
     if (!table) return;
-
     table.innerHTML = "";
-
     items.forEach(function (item, index) {
 
         table.innerHTML += `
@@ -196,18 +188,15 @@ function displayItems() {
 }
 
 
-// DELETE ITEM
+// Delete item
 
 function deleteItem(index) {
 
     let items = getItems();
-
     if (!confirm("Do you want to delete this item?")) {
         return;
     }
-
     items.splice(index, 1);
-
     localStorage.setItem("items", JSON.stringify(items));
 
     displayItems();
@@ -215,7 +204,7 @@ function deleteItem(index) {
 }
 
 
-// CLEAR ITEM FORM
+// clear item form
 
 function clearItem() {
 
@@ -226,18 +215,16 @@ function clearItem() {
 }
 
 
-/* ================= HOME MENU DISPLAY ================= */
+/* =============Home menu display=========================================== */
 
 function displayMenu() {
 
     let items = getItems();
-
     let categories = ["Burger", "Drinks", "Fries"];
 
     categories.forEach(function (category) {
 
         let section = document.getElementById(category + "Menu");
-
         if (!section) return;
 
         // Clear only the dynamic container
@@ -250,7 +237,6 @@ function displayMenu() {
         categoryItems.forEach(function (item) {
 
             let card = document.createElement("div");
-
             card.className = "card";
 
             card.innerHTML = `
@@ -286,24 +272,22 @@ function displayMenu() {
 }
 
 
-/* ================= CUSTOMER MANAGEMENT ================= */
+/* ========Customer Manage============================================= */
 
-// GET CUSTOMERS
+// Get customer
 
 function getCustomers() {
 
     let customers = JSON.parse(localStorage.getItem("customers"));
-
     if (customers === null) {
         customers = [];
         localStorage.setItem("customers", JSON.stringify(customers));
     }
-
     return customers;
 }
 
 
-// SAVE CUSTOMER
+// Save Customer
 
 function saveCustomer() {
 
@@ -316,9 +300,7 @@ function saveCustomer() {
         alert("Please fill all fields!");
         return;
     }
-
     let customers = getCustomers();
-
     let exists = customers.some(function (customer) {
         return customer.id.toLowerCase() === id.toLowerCase();
     });
@@ -338,7 +320,6 @@ function saveCustomer() {
     customers.push(customer);
 
     localStorage.setItem("customers", JSON.stringify(customers));
-
     alert("Customer Added Successfully!");
 
     clearCustomer();
@@ -347,12 +328,11 @@ function saveCustomer() {
 }
 
 
-// DISPLAY CUSTOMERS
+// Display customer
 
 function displayCustomers() {
 
     let customers = getCustomers();
-
     let table = document.getElementById("customerTable");
 
     if (!table) return;
@@ -379,18 +359,15 @@ function displayCustomers() {
 }
 
 
-// DELETE CUSTOMER
+// Delete customer
 
 function deleteCustomer(index) {
 
     let customers = getCustomers();
-
     if (!confirm("Do you want to delete this customer?")) {
         return;
     }
-
     customers.splice(index, 1);
-
     localStorage.setItem("customers", JSON.stringify(customers));
 
     displayCustomers();
@@ -398,7 +375,7 @@ function deleteCustomer(index) {
 }
 
 
-// CLEAR CUSTOMER FORM
+// Clear customer form
 
 function clearCustomer() {
 
@@ -409,16 +386,14 @@ function clearCustomer() {
 }
 
 
-/* ================= BILL MANAGEMENT ================= */
+/* =======Bill Manage ========================================== */
 
-// LOAD CUSTOMERS TO DROPDOWN
+// Load customer to dropdown
 
 function loadBillCustomers() {
 
     let customers = getCustomers();
-
     let select = document.getElementById("billCustomer");
-
     if (!select) return;
 
     select.innerHTML = `
@@ -437,7 +412,7 @@ function loadBillCustomers() {
 }
 
 
-// CUSTOMER DETAILS
+// Customer details
 
 function updateCustomerDetails() {
 
@@ -464,7 +439,6 @@ function updateCustomerDetails() {
     } else {
 
         let customers = getCustomers();
-
         let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
@@ -480,18 +454,14 @@ function updateCustomerDetails() {
 }
 
 
-// DISPLAY BILL ITEMS
+// Display bill items
 
 function displayBill() {
 
     let cart = getCart();
-
     let table = document.getElementById("billItems");
-
     if (!table) return;
-
     table.innerHTML = "";
-
     cart.forEach(function (item, index) {
 
         let total = Number(item.price) * Number(item.quantity);
@@ -517,7 +487,7 @@ function displayBill() {
 }
 
 
-// DELETE ITEM FROM BILL
+// Delete item from bill
 
 function deleteBillItem(index) {
 
@@ -526,22 +496,19 @@ function deleteBillItem(index) {
     if (!confirm("Do you want to remove this item?")) {
         return;
     }
-
     cart.splice(index, 1);
-
     localStorage.setItem("cart", JSON.stringify(cart));
-
+    
     displayBill();
     updateDashboard();
 }
 
 
-// CALCULATE BILL
+// Calculate Bill
 
 function calculateBill() {
 
     let cart = getCart();
-
     let subtotal = 0;
 
     cart.forEach(function (item) {
@@ -559,7 +526,6 @@ function calculateBill() {
     }
 
     let discount = subtotal * discountRate / 100;
-
     let grandTotal = subtotal - discount;
 
     let subtotalElement = document.getElementById("billSubtotal");
@@ -582,7 +548,7 @@ function calculateBill() {
 }
 
 
-// CALCULATE BALANCE
+// Calculate balance
 
 function calculateBalance() {
 
@@ -593,11 +559,8 @@ function calculateBalance() {
     if (!totalElement || !cashElement || !balanceElement) return;
 
     let total = Number(totalElement.innerText.replace("Rs.", "").trim());
-
     let cash = Number(cashElement.value);
-
     let balance = cash - total;
-
     balanceElement.value = "Rs. " + Math.max(0, balance).toFixed(2);
 }
 
@@ -607,14 +570,12 @@ function calculateBalance() {
 function submitOrder() {
 
     let cart = getCart();
-
     let selectedId = document.getElementById("billCustomer").value;
 
     if (cart.length === 0) {
         alert("Your cart is empty!");
         return;
     }
-
     if (selectedId === "") {
         alert("Please select a customer!");
         return;
@@ -634,7 +595,6 @@ function submitOrder() {
     } else {
 
         let customers = getCustomers();
-
         let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
@@ -644,7 +604,6 @@ function submitOrder() {
             loadBillCustomers();
             return;
         }
-
         customerName = customer.name;
         customerType = "Registered Customer";
         customerId = customer.id;
@@ -652,16 +611,14 @@ function submitOrder() {
     }
 
     let cashInput = document.getElementById("cashReceived");
-
     let cash = Number(cashInput.value);
-
     if (cashInput.value.trim() === "" || !Number.isFinite(cash) || cash <= 0) {
         alert("Please enter cash received!");
         return;
     }
 
 
-    // CALCULATE TOTAL
+    // Calculate total
 
     let subtotal = 0;
 
@@ -670,21 +627,19 @@ function submitOrder() {
     });
 
     let discount = subtotal * discountRate / 100;
-
     let grandTotal = subtotal - discount;
 
 
-    // CHECK PAYMENT
+    // Check payment
 
     if (cash < grandTotal) {
         alert("Insufficient Payment!");
         return;
     }
-
     let balance = cash - grandTotal;
 
 
-    // GET EXISTING ORDERS
+    //get existing orders
 
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
 
@@ -694,7 +649,7 @@ function submitOrder() {
     let order = {
 
         orderId: "O" + String(Date.now()),
-        
+
         customerId: customerId,
         customerName: customerName,
         customerType: customerType,
