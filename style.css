@@ -1,20 +1,13 @@
-
-/* ================= GENERAL ================= */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
 body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
 }
-
-
-/* ================= NAVBAR ================= */
-
+/* navbar */
 .bg-1 {
     background: #112343;
 }
@@ -40,8 +33,7 @@ body {
 }
 
 
-/* ================= LOGIN PAGE ================= */
-
+/*login*/
 .reg-html {
     min-height: 100vh;
     display: flex;
@@ -105,14 +97,14 @@ body {
 }
 
 
-/* ================= HOME PAGE ================= */
+/*home page*/
 
 .home-body {
     background: #f4f4f4;
 }
 
 
-/* ================= BANNER ================= */
+/*banner*/
 
 .banner-card {
     position: relative;
@@ -123,13 +115,11 @@ body {
     border-radius: 0;
     margin-bottom: 30px;
 }
-
 .banner-card .card-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
 .banner-card .card-img-overlay {
     position: absolute;
     inset: 0;
@@ -139,14 +129,9 @@ body {
     padding: 30px;
     background: rgba(0, 0, 0, 0.45);
 }
-
-
-/* ================= BANNER CONTENT ================= */
-
 .banner-content {
     color: white;
 }
-
 .banner-content h1 {
     font-size: 38px;
     font-weight: bold;
@@ -159,7 +144,7 @@ body {
 }
 
 
-/* ================= ADD BUTTONS ================= */
+/*Add buttons */
 
 .add-btn {
     display: flex;
@@ -187,7 +172,7 @@ body {
 }
 
 
-/* ================= DASHBOARD ================= */
+/*dashboard*/
 
 .dashboard-cards {
     display: grid;
@@ -233,7 +218,7 @@ body {
 }
 
 
-/* ================= MENU SECTION ================= */
+/*Menu*/
 
 .menu-section {
     padding: 20px 35px;
@@ -255,7 +240,7 @@ body {
 }
 
 
-/* ================= CATEGORY TITLE ================= */
+/* category */
 
 .category-title {
     color: #0e2142;
@@ -266,7 +251,7 @@ body {
 }
 
 
-/* ================= ITEM CARDS ================= */
+/* Item cards */
 
 .cards {
     display: flex;
@@ -330,7 +315,7 @@ body {
 }
 
 
-/* ================= ADD TO CART BUTTON ================= */
+/* Add to cart button*/
 
 .cart-btn {
     width: 100%;
@@ -350,7 +335,7 @@ body {
 }
 
 
-/* ================= SEARCH ================= */
+/* search */
 
 .search-item {
     width: auto;
@@ -360,7 +345,7 @@ body {
 }
 
 
-/* ================= RESPONSIVE DESIGN ================= */
+/*Manage Sizes*/
 
 @media (max-width: 768px) {
 
@@ -441,7 +426,7 @@ body {
 
 }
 
-/* CUSTOMER AND ITEM PAGES */
+/* customer & iitem pages */
 
 .page-container {
     padding: 35px;
@@ -529,7 +514,8 @@ body {
         padding: 15px;
     }
 }
-/* CUSTOMER PAGE */
+
+/*customer page*/
 
 .page-container {
     width: 90%;
@@ -599,7 +585,7 @@ body {
 }
 
 
-/* ================= BILL PAGE ================= */
+/*bill page*/
 
 .customer-info {
     background: #f1f4f8;
@@ -636,7 +622,7 @@ body {
 }
 
 
-/* ================= ORDER PAGE ================= */
+/*order page*/
 
 #orderDetails {
     color: #243b55;

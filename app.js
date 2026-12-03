@@ -62,7 +62,7 @@ function updateDashboard() {
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
     let cart = getCart();
 
-    let cartCount = cart.reduce(function(sum, item) {
+    let cartCount = cart.reduce(function (sum, item) {
         return sum + Number(item.quantity);
     }, 0);
 
@@ -125,7 +125,7 @@ function saveItem() {
 
     let items = getItems();
 
-    let exists = items.some(function(item) {
+    let exists = items.some(function (item) {
         return item.id.toLowerCase() === id.toLowerCase();
     });
 
@@ -176,7 +176,7 @@ function displayItems() {
 
     table.innerHTML = "";
 
-    items.forEach(function(item, index) {
+    items.forEach(function (item, index) {
 
         table.innerHTML += `
             <tr>
@@ -234,7 +234,7 @@ function displayMenu() {
 
     let categories = ["Burger", "Drinks", "Fries"];
 
-    categories.forEach(function(category) {
+    categories.forEach(function (category) {
 
         let section = document.getElementById(category + "Menu");
 
@@ -243,11 +243,11 @@ function displayMenu() {
         // Clear only the dynamic container
         section.innerHTML = "";
 
-        let categoryItems = items.filter(function(item) {
+        let categoryItems = items.filter(function (item) {
             return item.category === category;
         });
 
-        categoryItems.forEach(function(item) {
+        categoryItems.forEach(function (item) {
 
             let card = document.createElement("div");
 
@@ -319,7 +319,7 @@ function saveCustomer() {
 
     let customers = getCustomers();
 
-    let exists = customers.some(function(customer) {
+    let exists = customers.some(function (customer) {
         return customer.id.toLowerCase() === id.toLowerCase();
     });
 
@@ -359,7 +359,7 @@ function displayCustomers() {
 
     table.innerHTML = "";
 
-    customers.forEach(function(customer, index) {
+    customers.forEach(function (customer, index) {
 
         table.innerHTML += `
             <tr>
@@ -426,7 +426,7 @@ function loadBillCustomers() {
         <option value="regular">Regular Customer</option>
     `;
 
-    customers.forEach(function(customer) {
+    customers.forEach(function (customer) {
 
         select.innerHTML += `
             <option value="${customer.id}">
@@ -465,7 +465,7 @@ function updateCustomerDetails() {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function(c) {
+        let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
 
@@ -492,7 +492,7 @@ function displayBill() {
 
     table.innerHTML = "";
 
-    cart.forEach(function(item, index) {
+    cart.forEach(function (item, index) {
 
         let total = Number(item.price) * Number(item.quantity);
 
@@ -544,7 +544,7 @@ function calculateBill() {
 
     let subtotal = 0;
 
-    cart.forEach(function(item) {
+    cart.forEach(function (item) {
         subtotal += Number(item.price) * Number(item.quantity);
     });
 
@@ -635,7 +635,7 @@ function submitOrder() {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function(c) {
+        let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
 
@@ -665,7 +665,7 @@ function submitOrder() {
 
     let subtotal = 0;
 
-    cart.forEach(function(item) {
+    cart.forEach(function (item) {
         subtotal += Number(item.price) * Number(item.quantity);
     });
 
@@ -689,12 +689,12 @@ function submitOrder() {
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
 
 
-    // CREATE ORDER
+    // Create order
 
     let order = {
 
         orderId: "O" + String(Date.now()),
-
+        
         customerId: customerId,
         customerName: customerName,
         customerType: customerType,
@@ -713,25 +713,20 @@ function submitOrder() {
     };
 
 
-    // SAVE ORDER
+    // Save order
 
     orders.push(order);
-
     localStorage.setItem("orders", JSON.stringify(orders));
 
-
-    // CLEAR CART
+    // Clear cart
 
     localStorage.setItem("cart", JSON.stringify([]));
-
     alert("Order Submitted Successfully!");
 
-
-    // RESET BILL FORM
+    // Reset bill form
 
     document.getElementById("cashReceived").value = "";
     document.getElementById("billBalance").value = "Rs. 0.00";
-
     document.getElementById("billCustomer").value = "";
 
     updateCustomerDetails();
@@ -741,21 +736,19 @@ function submitOrder() {
 }
 
 
-/* ================= ORDER MANAGEMENT ================= */
+/*==========order Manage=====================================================*/
 
-// DISPLAY ORDERS
+// Display Orders
 
 function displayOrders() {
 
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
-
     let table = document.getElementById("orderTable");
-
     if (!table) return;
 
     table.innerHTML = "";
 
-    orders.forEach(function(order, index) {
+    orders.forEach(function (order, index) {
 
         table.innerHTML += `
             <tr>
@@ -783,27 +776,20 @@ function displayOrders() {
 }
 
 
-// VIEW ORDER DETAILS
+// View Order Details
 
 function viewOrder(index) {
 
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
-
     let order = orders[index];
-
     if (!order) return;
-
     let details = document.getElementById("orderDetails");
-
     if (!details) return;
 
     let html = `
         <h5>Order ID: ${order.orderId}</h5>
-
         <p>Customer: ${order.customerName}</p>
-
         <p>Customer Type: ${order.customerType}</p>
-
         <p>Date: ${order.date}</p>
 
         <hr>
@@ -823,7 +809,7 @@ function viewOrder(index) {
                 <tbody>
     `;
 
-    order.items.forEach(function(item) {
+    order.items.forEach(function (item) {
 
         let total = Number(item.price) * Number(item.quantity);
 
@@ -841,20 +827,15 @@ function viewOrder(index) {
                 </tbody>
             </table>
         </div>
-
+        
         <hr>
-
         <p>Subtotal: Rs. ${Number(order.subtotal).toFixed(2)}</p>
-
         <p>
             Discount: ${order.discountRate}%
             (Rs. ${Number(order.discount).toFixed(2)})
         </p>
-
         <h4>Grand Total: Rs. ${Number(order.grandTotal).toFixed(2)}</h4>
-
         <p>Cash Received: Rs. ${Number(order.cashReceived || 0).toFixed(2)}</p>
-
         <p>Balance: Rs. ${Number(order.balance || 0).toFixed(2)}</p>
     `;
 
@@ -862,74 +843,56 @@ function viewOrder(index) {
 }
 
 
-// DELETE ORDER
+// Delete orders
 
 function deleteOrder(index) {
 
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
-
     if (!confirm("Do you want to delete this order?")) {
         return;
     }
 
     orders.splice(index, 1);
-
     localStorage.setItem("orders", JSON.stringify(orders));
 
     displayOrders();
 
     let details = document.getElementById("orderDetails");
-
     if (details) {
         details.innerHTML = "<p>Select an order to view its items.</p>";
     }
-
     updateDashboard();
 }
 
 
-/* ================= PAGE LOAD ================= */
+/* page loads */
 
-// ITEM PAGE
-
+// Item page
 if (document.getElementById("itemTable")) {
     displayItems();
 }
 
-
-// HOME PAGE
-
+// Home page
 if (
     document.getElementById("BurgerMenu") ||
     document.getElementById("DrinksMenu") ||
-    document.getElementById("FriesMenu")
-) {
+    document.getElementById("FriesMenu")) {
     displayMenu();
 }
 
-
-// CUSTOMER PAGE
-
+// Customer page
 if (document.getElementById("customerTable")) {
     displayCustomers();
 }
 
-
-// BILL PAGE
-
+// Bill page
 if (document.getElementById("billItems")) {
     loadBillCustomers();
     displayBill();
 }
 
-
-// ORDER PAGE
-
+//order page
 if (document.getElementById("orderTable")) {
     displayOrders();
 }
-
-
-// UPDATE DASHBOARD
-
 updateDashboard();

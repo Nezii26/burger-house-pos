@@ -13,36 +13,28 @@
 
 <body class="home-body">
 
-    <!-- NAVBAR -->
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg bg-1" data-bs-theme="dark">
         <div class="container-fluid">
-
             <a class="navbar-brand" href="home.html">Burger House 🍔</a>
-
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
                 <span class="navbar-toggler-icon"></span>
             </button>
-
             <div class="collapse navbar-collapse" id="mainNavbar">
-
                 <ul class="navbar-nav ms-auto">
 
                     <li class="nav-item">
                         <a class="nav-link" href="home.html">Home</a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link" href="customer.html">Customer</a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link" href="item.html">Items</a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link" href="order.html">Order</a>
                     </li>
-
                     <li class="nav-item">
                         <a class="nav-link active" href="bill.html">Bill</a>
                     </li>
@@ -53,30 +45,24 @@
     </nav>
 
 
-    <!-- BILL SECTION -->
+    <!-- Bill section -->
     <div class="page-container">
 
         <h2>Customer Bill</h2>
         <p>Manage your cart and complete the order</p>
 
 
-        <!-- CUSTOMER DETAILS -->
+        <!-- Customer details -->
         <div class="form-card">
 
             <h4>Customer Details</h4>
-
             <label>Select Customer</label>
-
             <select id="billCustomer" class="form-select" onchange="updateCustomerDetails()">
-
                 <option value="">Select Customer</option>
-
                 <option value="regular">Regular Customer</option>
-
             </select>
 
             <div class="customer-info mt-3">
-
                 <p>
                     Customer Name:
                     <strong id="billCustomerName">-</strong>
@@ -91,19 +77,16 @@
                     Discount:
                     <strong id="billDiscountRate">0%</strong>
                 </p>
-
             </div>
 
         </div>
 
 
-        <!-- BILL ITEMS -->
+        <!-- Bill items -->
         <div class="table-card">
 
             <h4>Bill Items</h4>
-
             <div class="table-responsive">
-
                 <table class="table table-striped">
 
                     <thead>
@@ -118,9 +101,7 @@
                     </thead>
 
                     <tbody id="billItems"></tbody>
-
                 </table>
-
             </div>
 
         </div>
@@ -128,7 +109,7 @@
 
 
 
-        <!-- BILL SUMMARY -->
+        <!-- Bill summury -->
         <div class="form-card bill-summary">
 
             <h4>Bill Summary</h4>
