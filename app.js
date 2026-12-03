@@ -1,25 +1,25 @@
 
-function login(){
+function login() {
 
     let userName = document.getElementById("username").value;
     let passWord = document.getElementById("password").value;
 
     console.log(userName);
     console.log(passWord);
-    
-    if(userName === "Admin1" && passWord === "1234admin*"){
+
+    if (userName === "Admin1" && passWord === "1234admin*") {
         window.location.assign("home.html");
         console.log("Login successful!");
-        
-    }else{
+
+    } else {
         console.log("retry");
-        
+
     }
 
 
 }
 
-function billCalculate(getitem){
+function billCalculate(getitem) {
     let card = getitem.closest(".card");
 
     let name = card.querySelector(".item-name").innerText;
@@ -29,20 +29,20 @@ function billCalculate(getitem){
     console.log(name);
     console.log(itemId);
     console.log(price);
-    
-    
+
+
 }
 
-function login(){
+function login() {
 
     let userName = document.getElementById("username").value;
     let passWord = document.getElementById("password").value;
 
-    if(userName === "Admin1" && passWord === "1234admin*"){
+    if (userName === "Admin1" && passWord === "1234admin*") {
         window.location.assign("home.html");
         console.log("Login successful!");
 
-    }else{
+    } else {
         alert("Invalid Username or Password");
     }
 }
@@ -50,7 +50,7 @@ function login(){
 
 // Add to Cart
 
-function billCalculate(getitem){
+function billCalculate(getitem) {
 
     let card = getitem.closest(".card");
 
@@ -62,11 +62,11 @@ function billCalculate(getitem){
 
     let existingItem = cart.find(item => item.id === itemId);
 
-    if(existingItem){
+    if (existingItem) {
 
         existingItem.quantity++;
 
-    }else{
+    } else {
 
         let item = {
             id: itemId,
@@ -89,7 +89,7 @@ function billCalculate(getitem){
 
 // Dashboard Count
 
-function updateDashboard(){
+function updateDashboard() {
 
     let itemCount = document.querySelectorAll(".cards .card").length;
 
@@ -104,19 +104,19 @@ function updateDashboard(){
     }, 0);
 
 
-    if(document.getElementById("itemCount")){
+    if (document.getElementById("itemCount")) {
         document.getElementById("itemCount").innerText = itemCount;
     }
 
-    if(document.getElementById("customerCount")){
+    if (document.getElementById("customerCount")) {
         document.getElementById("customerCount").innerText = customers.length;
     }
 
-    if(document.getElementById("orderCount")){
+    if (document.getElementById("orderCount")) {
         document.getElementById("orderCount").innerText = orders.length;
     }
 
-    if(document.getElementById("cartCount")){
+    if (document.getElementById("cartCount")) {
         document.getElementById("cartCount").innerText = cartCount;
     }
 
@@ -129,7 +129,6 @@ updateDashboard();
 
 
 
-/* ================= DEFAULT ITEMS ================= */
 
 
 
@@ -213,7 +212,7 @@ function displayItems() {
 
     table.innerHTML = "";
 
-    items.forEach(function(item, index) {
+    items.forEach(function (item, index) {
 
         table.innerHTML += `
             <tr>
@@ -269,7 +268,7 @@ function displayMenu() {
 
     let categories = ["Burger", "Drinks", "Fries"];
 
-    categories.forEach(function(category) {
+    categories.forEach(function (category) {
 
         let section = document.getElementById(category + "Menu");
 
@@ -277,11 +276,11 @@ function displayMenu() {
 
         section.innerHTML = "";
 
-        let categoryItems = items.filter(function(item) {
+        let categoryItems = items.filter(function (item) {
             return item.category === category;
         });
 
-        categoryItems.forEach(function(item) {
+        categoryItems.forEach(function (item) {
 
             let card = document.createElement("div");
 
@@ -356,7 +355,7 @@ function saveCustomer() {
 
     // Check duplicate ID
 
-    let exists = customers.some(function(customer) {
+    let exists = customers.some(function (customer) {
         return customer.id.toLowerCase() === id.toLowerCase();
     });
 
@@ -403,7 +402,7 @@ function displayCustomers() {
 
     table.innerHTML = "";
 
-    customers.forEach(function(customer, index) {
+    customers.forEach(function (customer, index) {
 
         table.innerHTML += `
             <tr>
@@ -495,7 +494,7 @@ function loadBillCustomers() {
         <option value="regular">Regular Customer</option>
     `;
 
-    customers.forEach(function(customer) {
+    customers.forEach(function (customer) {
 
         select.innerHTML += `
             <option value="${customer.id}">
@@ -524,19 +523,19 @@ function updateCustomerDetails() {
         type.innerText = "-";
         discount.innerText = "0%";
 
-    } 
+    }
     else if (selectedId === "regular") {
 
         name.innerText = "Regular Customer";
         type.innerText = "Regular";
         discount.innerText = "0%";
 
-    } 
+    }
     else {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function(c) {
+        let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
 
@@ -566,7 +565,7 @@ function displayBill() {
 
     table.innerHTML = "";
 
-    cart.forEach(function(item, index) {
+    cart.forEach(function (item, index) {
 
         let total = Number(item.price) * Number(item.quantity);
 
@@ -621,17 +620,14 @@ function deleteBillItem(index) {
 
 
 // CALCULATE BILL
-
 function calculateBill() {
 
     let cart = getCart();
 
     let subtotal = 0;
 
-    cart.forEach(function(item) {
-
+    cart.forEach(function (item) {
         subtotal += Number(item.price) * Number(item.quantity);
-
     });
 
     let selectedId = document.getElementById("billCustomer")
@@ -656,6 +652,22 @@ function calculateBill() {
 
     document.getElementById("billGrandTotal").innerText =
         "Rs. " + grandTotal.toFixed(2);
+
+    calculateBalance();
+}
+
+function calculateBalance() {
+
+    let totalText = document.getElementById("billGrandTotal").innerText;
+
+    let total = Number(totalText.replace("Rs.", "").trim());
+
+    let cash = Number(document.getElementById("cashReceived").value);
+
+    let balance = cash - total;
+
+    document.getElementById("billBalance").value =
+        "Rs. " + Math.max(0, balance).toFixed(2);
 
 }
 
@@ -697,7 +709,7 @@ function submitOrder() {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function(c) {
+        let customer = customers.find(function (c) {
             return c.id === selectedId;
         });
 
@@ -716,12 +728,19 @@ function submitOrder() {
 
     }
 
+    let cash = Number(document.getElementById("cashReceived").value);
+
+    if (document.getElementById("cashReceived").value === "" || cash <= 0) {
+        alert("Please enter cash received!");
+        return;
+    }
+
 
     // CALCULATE TOTAL
 
     let subtotal = 0;
 
-    cart.forEach(function(item) {
+    cart.forEach(function (item) {
 
         subtotal += Number(item.price) * Number(item.quantity);
 
@@ -730,6 +749,13 @@ function submitOrder() {
     let discount = subtotal * discountRate / 100;
 
     let grandTotal = subtotal - discount;
+
+    if (cash < grandTotal) {
+        alert("Insufficient Payment!");
+        return;
+    }
+
+    let balance = cash - grandTotal;
 
 
     // GET EXISTING ORDERS
@@ -758,6 +784,8 @@ function submitOrder() {
         discount: discount,
 
         grandTotal: grandTotal,
+        cashReceived: cash,
+        balance: balance,
 
         date: new Date().toLocaleString()
 
@@ -775,6 +803,9 @@ function submitOrder() {
 
 
     alert("Order Submitted Successfully!");
+
+    document.getElementById("cashReceived").value = "";
+    document.getElementById("billBalance").value = "Rs. 0.00";
 
     // Refresh Bill Page
 
@@ -813,7 +844,7 @@ function displayOrders() {
 
     table.innerHTML = "";
 
-    orders.forEach(function(order, index) {
+    orders.forEach(function (order, index) {
 
         table.innerHTML += `
             <tr>
@@ -895,7 +926,7 @@ function viewOrder(index) {
                 <tbody>
     `;
 
-    order.items.forEach(function(item) {
+    order.items.forEach(function (item) {
 
         let total = Number(item.price) * Number(item.quantity);
 
@@ -925,6 +956,9 @@ function viewOrder(index) {
         (Rs. ${order.discount.toFixed(2)})</p>
 
         <h4>Grand Total: Rs. ${order.grandTotal.toFixed(2)}</h4>
+        <p>Cash Received: Rs. ${Number(order.cashReceived || 0).toFixed(2)}</p>
+
+        <p>Balance: Rs. ${Number(order.balance || 0).toFixed(2)}</p>
     `;
 
     details.innerHTML = html;
