@@ -262,13 +262,26 @@ function clearItem() {
 
 /* ================= MENU DISPLAY ================= */
 
+
+/* ================= MENU DISPLAY ================= */
+
 function displayMenu() {
 
     let items = getItems();
 
     let categories = ["Burger", "Drinks", "Fries"];
 
-    categories.forEach(function (category) {
+    // Get default item IDs
+    let defaultIds = defaultItems.map(function(item) {
+        return item.id;
+    });
+
+    // Only get newly added items
+    let newItems = items.filter(function(item) {
+        return !defaultIds.includes(item.id);
+    });
+
+    categories.forEach(function(category) {
 
         let section = document.getElementById(category + "Menu");
 
@@ -276,11 +289,11 @@ function displayMenu() {
 
         section.innerHTML = "";
 
-        let categoryItems = items.filter(function (item) {
+        let categoryItems = newItems.filter(function(item) {
             return item.category === category;
         });
 
-        categoryItems.forEach(function (item) {
+        categoryItems.forEach(function(item) {
 
             let card = document.createElement("div");
 
@@ -289,26 +302,39 @@ function displayMenu() {
             let image = item.image || "img/default-burger.jpg";
 
             card.innerHTML = `
-                <img src="${image}" class="card-img-top"
-                    alt="${item.name}"
-                    onerror="this.src='img/default-burger.jpg'">
+                <img src="${image}"
+                     class="card-img-top"
+                     alt="${item.name}"
+                     onerror="this.src='img/default-burger.jpg'">
 
                 <div class="card-body">
+
                     <h4 class="item-name">${item.name}</h4>
 
-                    <p>Item ID: <span class="item-id">${item.id}</span></p>
+                    <p>Item ID:
+                        <span class="item-id">${item.id}</span>
+                    </p>
 
-                    <h5>Rs. <span class="price">${Number(item.price).toFixed(2)}</span></h5>
+                    <h5>Rs.
+                        <span class="price">${Number(item.price).toFixed(2)}</span>
+                    </h5>
 
                     <button class="cart-btn"
-                        onclick="billCalculate(this)">Add to Cart</button>
+                        onclick="billCalculate(this)">
+                        Add to Cart
+                    </button>
+
                 </div>
             `;
 
             section.appendChild(card);
+
         });
+
     });
+
 }
+
 
 
 /* ================= PAGE LOAD ================= */
