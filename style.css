@@ -596,4 +596,61 @@ body {
 
 .table-card table {
     margin-top: 15px;
-}h
+}
+
+
+/* ================= BILL PAGE ================= */
+
+.customer-info {
+    background: #f1f4f8;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.customer-info p {
+    color: #243b55;
+    margin-bottom: 8px;
+}
+
+.bill-summary {
+    max-width: 550px;
+    margin-left: auto;
+}
+
+.bill-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    color: #243b55;
+}
+
+.grand-total {
+    font-size: 21px;
+    font-weight: bold;
+    color: #e67e22;
+}
+
+.bill-summary .save-btn {
+    width: 100%;
+}
+
+
+/* ================= ORDER PAGE ================= */
+
+#orderDetails {
+    color: #243b55;
+}
+
+#orderDetails h5 {
+    font-weight: bold;
+}
+
+#orderDetails h4 {
+    color: #e67e22;
+    font-weight: bold;
+}
+
+.table-card .table {
+    vertical-align: middle;
+}
