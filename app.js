@@ -1,81 +1,47 @@
 
-function login() {
-
-    let userName = document.getElementById("username").value;
-    let passWord = document.getElementById("password").value;
-
-    console.log(userName);
-    console.log(passWord);
-
-    if (userName === "Admin1" && passWord === "1234admin*") {
-        window.location.assign("home.html");
-        console.log("Login successful!");
-
-    } else {
-        console.log("retry");
-
-    }
-
-
-}
-
-function billCalculate(getitem) {
-    let card = getitem.closest(".card");
-
-    let name = card.querySelector(".item-name").innerText;
-    let itemId = card.querySelector(".item-id").innerText;
-    let price = Number(card.querySelector(".price").innerText);
-
-    console.log(name);
-    console.log(itemId);
-    console.log(price);
-
-
-}
+/* ================= LOGIN ================= */
 
 function login() {
-
     let userName = document.getElementById("username").value;
     let passWord = document.getElementById("password").value;
 
     if (userName === "Admin1" && passWord === "1234admin*") {
         window.location.assign("home.html");
-        console.log("Login successful!");
-
     } else {
         alert("Invalid Username or Password");
     }
 }
 
 
-// Add to Cart
+/* ================= CART ================= */
+
+function getCart() {
+    return JSON.parse(localStorage.getItem("cart")) || [];
+}
+
+
+// ADD TO CART
 
 function billCalculate(getitem) {
-
     let card = getitem.closest(".card");
 
     let name = card.querySelector(".item-name").innerText;
     let itemId = card.querySelector(".item-id").innerText;
     let price = Number(card.querySelector(".price").innerText);
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cart = getCart();
 
     let existingItem = cart.find(item => item.id === itemId);
 
     if (existingItem) {
-
         existingItem.quantity++;
-
     } else {
-
-        let item = {
+        cart.push({
             id: itemId,
             name: name,
             price: price,
             quantity: 1
-        };
-
-        cart.push(item);
+        });
     }
 
     localStorage.setItem("cart", JSON.stringify(cart));
@@ -83,26 +49,22 @@ function billCalculate(getitem) {
     updateDashboard();
 
     alert(name + " Added to Cart!");
-
 }
 
 
-// Dashboard Count
+/* ================= DASHBOARD ================= */
 
 function updateDashboard() {
 
     let itemCount = document.querySelectorAll(".cards .card").length;
 
     let customers = JSON.parse(localStorage.getItem("customers")) || [];
-
     let orders = JSON.parse(localStorage.getItem("orders")) || [];
+    let cart = getCart();
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    let cartCount = cart.reduce((sum, item) => {
-        return sum + item.quantity;
+    let cartCount = cart.reduce(function(sum, item) {
+        return sum + Number(item.quantity);
     }, 0);
-
 
     if (document.getElementById("itemCount")) {
         document.getElementById("itemCount").innerText = itemCount;
@@ -119,27 +81,19 @@ function updateDashboard() {
     if (document.getElementById("cartCount")) {
         document.getElementById("cartCount").innerText = cartCount;
     }
-
 }
 
 
-// Run when page loads
+/* ================= ITEM MANAGEMENT ================= */
 
-updateDashboard();
-
-
-
-
-
-
-/* ================= GET ITEMS ================= */
+// GET ITEMS
 
 function getItems() {
 
     let items = JSON.parse(localStorage.getItem("items"));
 
     if (items === null) {
-        items = defaultItems;
+        items = [];
         localStorage.setItem("items", JSON.stringify(items));
     }
 
@@ -147,7 +101,7 @@ function getItems() {
 }
 
 
-/* ================= SAVE ITEM ================= */
+// SAVE ITEM
 
 function saveItem() {
 
@@ -157,16 +111,25 @@ function saveItem() {
     let priceValue = document.getElementById("itemPrice").value;
     let price = Number(priceValue);
 
-    if (id === "" || name === "" || category === "" ||
-        priceValue === "" || !Number.isFinite(price) || price <= 0) {
-
+    if (
+        id === "" ||
+        name === "" ||
+        category === "" ||
+        priceValue === "" ||
+        !Number.isFinite(price) ||
+        price <= 0
+    ) {
         alert("Please fill all fields correctly");
         return;
     }
 
     let items = getItems();
 
-    if (items.some(item => item.id.toLowerCase() === id.toLowerCase())) {
+    let exists = items.some(function(item) {
+        return item.id.toLowerCase() === id.toLowerCase();
+    });
+
+    if (exists) {
         alert("Item ID already exists");
         return;
     }
@@ -201,18 +164,19 @@ function saveItem() {
 }
 
 
-/* ================= DISPLAY ITEMS ================= */
+// DISPLAY ITEMS IN TABLE
 
 function displayItems() {
 
     let items = getItems();
+
     let table = document.getElementById("itemTable");
 
     if (!table) return;
 
     table.innerHTML = "";
 
-    items.forEach(function (item, index) {
+    items.forEach(function(item, index) {
 
         table.innerHTML += `
             <tr>
@@ -222,7 +186,9 @@ function displayItems() {
                 <td>Rs. ${Number(item.price).toFixed(2)}</td>
                 <td>
                     <button class="delete-btn"
-                        onclick="deleteItem(${index})">Delete</button>
+                        onclick="deleteItem(${index})">
+                        Delete
+                    </button>
                 </td>
             </tr>
         `;
@@ -230,7 +196,7 @@ function displayItems() {
 }
 
 
-/* ================= DELETE ITEM ================= */
+// DELETE ITEM
 
 function deleteItem(index) {
 
@@ -249,7 +215,7 @@ function deleteItem(index) {
 }
 
 
-/* ================= CLEAR ITEM FORM ================= */
+// CLEAR ITEM FORM
 
 function clearItem() {
 
@@ -260,10 +226,7 @@ function clearItem() {
 }
 
 
-/* ================= MENU DISPLAY ================= */
-
-
-/* ================= MENU DISPLAY ================= */
+/* ================= HOME MENU DISPLAY ================= */
 
 function displayMenu() {
 
@@ -271,25 +234,16 @@ function displayMenu() {
 
     let categories = ["Burger", "Drinks", "Fries"];
 
-    // Get default item IDs
-    let defaultIds = defaultItems.map(function(item) {
-        return item.id;
-    });
-
-    // Only get newly added items
-    let newItems = items.filter(function(item) {
-        return !defaultIds.includes(item.id);
-    });
-
     categories.forEach(function(category) {
 
         let section = document.getElementById(category + "Menu");
 
         if (!section) return;
 
+        // Clear only the dynamic container
         section.innerHTML = "";
 
-        let categoryItems = newItems.filter(function(item) {
+        let categoryItems = items.filter(function(item) {
             return item.category === category;
         });
 
@@ -299,23 +253,22 @@ function displayMenu() {
 
             card.className = "card";
 
-            let image = item.image || "img/default-burger.jpg";
-
             card.innerHTML = `
-                <img src="${image}"
+                <img src="${item.image}"
                      class="card-img-top"
-                     alt="${item.name}"
-                     onerror="this.src='img/default-burger.jpg'">
+                     alt="${item.name}">
 
                 <div class="card-body">
 
                     <h4 class="item-name">${item.name}</h4>
 
-                    <p>Item ID:
+                    <p>
+                        Item ID:
                         <span class="item-id">${item.id}</span>
                     </p>
 
-                    <h5>Rs.
+                    <h5>
+                        Rs.
                         <span class="price">${Number(item.price).toFixed(2)}</span>
                     </h5>
 
@@ -328,20 +281,10 @@ function displayMenu() {
             `;
 
             section.appendChild(card);
-
         });
-
     });
-
 }
 
-
-
-/* ================= PAGE LOAD ================= */
-
-displayItems();
-displayMenu();
-updateDashboard();
 
 /* ================= CUSTOMER MANAGEMENT ================= */
 
@@ -369,29 +312,21 @@ function saveCustomer() {
     let phone = document.getElementById("cusPhone").value.trim();
     let address = document.getElementById("cusAddress").value.trim();
 
-    // Validation
-
     if (id === "" || name === "" || phone === "" || address === "") {
-
         alert("Please fill all fields!");
         return;
     }
 
     let customers = getCustomers();
 
-    // Check duplicate ID
-
-    let exists = customers.some(function (customer) {
+    let exists = customers.some(function(customer) {
         return customer.id.toLowerCase() === id.toLowerCase();
     });
 
     if (exists) {
-
         alert("Customer ID already exists!");
         return;
     }
-
-    // Create customer object
 
     let customer = {
         id: id,
@@ -400,8 +335,6 @@ function saveCustomer() {
         address: address
     };
 
-    // Add customer
-
     customers.push(customer);
 
     localStorage.setItem("customers", JSON.stringify(customers));
@@ -409,9 +342,7 @@ function saveCustomer() {
     alert("Customer Added Successfully!");
 
     clearCustomer();
-
     displayCustomers();
-
     updateDashboard();
 }
 
@@ -428,26 +359,20 @@ function displayCustomers() {
 
     table.innerHTML = "";
 
-    customers.forEach(function (customer, index) {
+    customers.forEach(function(customer, index) {
 
         table.innerHTML += `
             <tr>
-
                 <td>${customer.id}</td>
-
                 <td>${customer.name}</td>
-
                 <td>${customer.phone}</td>
-
                 <td>${customer.address}</td>
-
                 <td>
                     <button class="delete-btn"
                         onclick="deleteCustomer(${index})">
                         Delete
                     </button>
                 </td>
-
             </tr>
         `;
     });
@@ -469,7 +394,6 @@ function deleteCustomer(index) {
     localStorage.setItem("customers", JSON.stringify(customers));
 
     displayCustomers();
-
     updateDashboard();
 }
 
@@ -482,28 +406,10 @@ function clearCustomer() {
     document.getElementById("cusName").value = "";
     document.getElementById("cusPhone").value = "";
     document.getElementById("cusAddress").value = "";
-
 }
 
-
-// CUSTOMER PAGE LOAD
-
-if (document.getElementById("customerTable")) {
-
-    displayCustomers();
-
-}
 
 /* ================= BILL MANAGEMENT ================= */
-
-// GET CART
-
-function getCart() {
-
-    return JSON.parse(localStorage.getItem("cart")) || [];
-
-}
-
 
 // LOAD CUSTOMERS TO DROPDOWN
 
@@ -520,16 +426,14 @@ function loadBillCustomers() {
         <option value="regular">Regular Customer</option>
     `;
 
-    customers.forEach(function (customer) {
+    customers.forEach(function(customer) {
 
         select.innerHTML += `
             <option value="${customer.id}">
                 ${customer.name} (${customer.id})
             </option>
         `;
-
     });
-
 }
 
 
@@ -543,36 +447,33 @@ function updateCustomerDetails() {
     let type = document.getElementById("billCustomerType");
     let discount = document.getElementById("billDiscountRate");
 
+    if (!name || !type || !discount) return;
+
     if (selectedId === "") {
 
         name.innerText = "-";
         type.innerText = "-";
         discount.innerText = "0%";
 
-    }
-    else if (selectedId === "regular") {
+    } else if (selectedId === "regular") {
 
         name.innerText = "Regular Customer";
         type.innerText = "Regular";
         discount.innerText = "0%";
 
-    }
-    else {
+    } else {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function (c) {
+        let customer = customers.find(function(c) {
             return c.id === selectedId;
         });
 
         if (customer) {
-
             name.innerText = customer.name;
             type.innerText = "Registered Customer";
             discount.innerText = "5%";
-
         }
-
     }
 
     displayBill();
@@ -591,37 +492,28 @@ function displayBill() {
 
     table.innerHTML = "";
 
-    cart.forEach(function (item, index) {
+    cart.forEach(function(item, index) {
 
         let total = Number(item.price) * Number(item.quantity);
 
         table.innerHTML += `
             <tr>
-
                 <td>${item.id}</td>
-
                 <td>${item.name}</td>
-
                 <td>Rs. ${Number(item.price).toFixed(2)}</td>
-
                 <td>${item.quantity}</td>
-
                 <td>Rs. ${total.toFixed(2)}</td>
-
                 <td>
                     <button class="delete-btn"
                         onclick="deleteBillItem(${index})">
                         Delete
                     </button>
                 </td>
-
             </tr>
         `;
-
     });
 
     calculateBill();
-
 }
 
 
@@ -641,18 +533,18 @@ function deleteBillItem(index) {
 
     displayBill();
     updateDashboard();
-
 }
 
 
 // CALCULATE BILL
+
 function calculateBill() {
 
     let cart = getCart();
 
     let subtotal = 0;
 
-    cart.forEach(function (item) {
+    cart.forEach(function(item) {
         subtotal += Number(item.price) * Number(item.quantity);
     });
 
@@ -670,31 +562,43 @@ function calculateBill() {
 
     let grandTotal = subtotal - discount;
 
-    document.getElementById("billSubtotal").innerText =
-        "Rs. " + subtotal.toFixed(2);
+    let subtotalElement = document.getElementById("billSubtotal");
+    let discountElement = document.getElementById("billDiscount");
+    let grandTotalElement = document.getElementById("billGrandTotal");
 
-    document.getElementById("billDiscount").innerText =
-        "Rs. " + discount.toFixed(2);
+    if (subtotalElement) {
+        subtotalElement.innerText = "Rs. " + subtotal.toFixed(2);
+    }
 
-    document.getElementById("billGrandTotal").innerText =
-        "Rs. " + grandTotal.toFixed(2);
+    if (discountElement) {
+        discountElement.innerText = "Rs. " + discount.toFixed(2);
+    }
+
+    if (grandTotalElement) {
+        grandTotalElement.innerText = "Rs. " + grandTotal.toFixed(2);
+    }
 
     calculateBalance();
 }
 
+
+// CALCULATE BALANCE
+
 function calculateBalance() {
 
-    let totalText = document.getElementById("billGrandTotal").innerText;
+    let totalElement = document.getElementById("billGrandTotal");
+    let cashElement = document.getElementById("cashReceived");
+    let balanceElement = document.getElementById("billBalance");
 
-    let total = Number(totalText.replace("Rs.", "").trim());
+    if (!totalElement || !cashElement || !balanceElement) return;
 
-    let cash = Number(document.getElementById("cashReceived").value);
+    let total = Number(totalElement.innerText.replace("Rs.", "").trim());
+
+    let cash = Number(cashElement.value);
 
     let balance = cash - total;
 
-    document.getElementById("billBalance").value =
-        "Rs. " + Math.max(0, balance).toFixed(2);
-
+    balanceElement.value = "Rs. " + Math.max(0, balance).toFixed(2);
 }
 
 
@@ -707,17 +611,13 @@ function submitOrder() {
     let selectedId = document.getElementById("billCustomer").value;
 
     if (cart.length === 0) {
-
         alert("Your cart is empty!");
         return;
-
     }
 
     if (selectedId === "") {
-
         alert("Please select a customer!");
         return;
-
     }
 
     let customerName = "";
@@ -735,28 +635,27 @@ function submitOrder() {
 
         let customers = getCustomers();
 
-        let customer = customers.find(function (c) {
+        let customer = customers.find(function(c) {
             return c.id === selectedId;
         });
 
         if (!customer) {
-
             alert("Selected customer was not found!");
             loadBillCustomers();
             return;
-
         }
 
         customerName = customer.name;
         customerType = "Registered Customer";
         customerId = customer.id;
         discountRate = 5;
-
     }
 
-    let cash = Number(document.getElementById("cashReceived").value);
+    let cashInput = document.getElementById("cashReceived");
 
-    if (document.getElementById("cashReceived").value === "" || cash <= 0) {
+    let cash = Number(cashInput.value);
+
+    if (cashInput.value.trim() === "" || !Number.isFinite(cash) || cash <= 0) {
         alert("Please enter cash received!");
         return;
     }
@@ -766,15 +665,16 @@ function submitOrder() {
 
     let subtotal = 0;
 
-    cart.forEach(function (item) {
-
+    cart.forEach(function(item) {
         subtotal += Number(item.price) * Number(item.quantity);
-
     });
 
     let discount = subtotal * discountRate / 100;
 
     let grandTotal = subtotal - discount;
+
+
+    // CHECK PAYMENT
 
     if (cash < grandTotal) {
         alert("Insufficient Payment!");
@@ -796,17 +696,13 @@ function submitOrder() {
         orderId: "O" + String(Date.now()),
 
         customerId: customerId,
-
         customerName: customerName,
-
         customerType: customerType,
 
         items: cart,
 
         subtotal: subtotal,
-
         discountRate: discountRate,
-
         discount: discount,
 
         grandTotal: grandTotal,
@@ -814,9 +710,10 @@ function submitOrder() {
         balance: balance,
 
         date: new Date().toLocaleString()
-
     };
 
+
+    // SAVE ORDER
 
     orders.push(order);
 
@@ -827,34 +724,22 @@ function submitOrder() {
 
     localStorage.setItem("cart", JSON.stringify([]));
 
-
     alert("Order Submitted Successfully!");
+
+
+    // RESET BILL FORM
 
     document.getElementById("cashReceived").value = "";
     document.getElementById("billBalance").value = "Rs. 0.00";
-
-    // Refresh Bill Page
 
     document.getElementById("billCustomer").value = "";
 
     updateCustomerDetails();
 
     displayBill();
-
     updateDashboard();
-
 }
 
-
-// BILL PAGE LOAD
-
-if (document.getElementById("billItems")) {
-
-    loadBillCustomers();
-
-    displayBill();
-
-}
 
 /* ================= ORDER MANAGEMENT ================= */
 
@@ -870,27 +755,18 @@ function displayOrders() {
 
     table.innerHTML = "";
 
-    orders.forEach(function (order, index) {
+    orders.forEach(function(order, index) {
 
         table.innerHTML += `
             <tr>
-
                 <td>${order.orderId}</td>
-
                 <td>${order.customerName}</td>
-
                 <td>${order.customerType}</td>
-
-                <td>Rs. ${order.subtotal.toFixed(2)}</td>
-
+                <td>Rs. ${Number(order.subtotal).toFixed(2)}</td>
                 <td>${order.discountRate}%</td>
-
-                <td>Rs. ${order.grandTotal.toFixed(2)}</td>
-
+                <td>Rs. ${Number(order.grandTotal).toFixed(2)}</td>
                 <td>${order.date}</td>
-
                 <td>
-
                     <button class="btn btn-sm btn-primary"
                         onclick="viewOrder(${index})">
                         View
@@ -900,14 +776,10 @@ function displayOrders() {
                         onclick="deleteOrder(${index})">
                         Delete
                     </button>
-
                 </td>
-
             </tr>
         `;
-
     });
-
 }
 
 
@@ -923,6 +795,8 @@ function viewOrder(index) {
 
     let details = document.getElementById("orderDetails");
 
+    if (!details) return;
+
     let html = `
         <h5>Order ID: ${order.orderId}</h5>
 
@@ -937,9 +811,7 @@ function viewOrder(index) {
         <h5>Items</h5>
 
         <div class="table-responsive">
-
             <table class="table">
-
                 <thead>
                     <tr>
                         <th>Item</th>
@@ -948,11 +820,10 @@ function viewOrder(index) {
                         <th>Total</th>
                     </tr>
                 </thead>
-
                 <tbody>
     `;
 
-    order.items.forEach(function (item) {
+    order.items.forEach(function(item) {
 
         let total = Number(item.price) * Number(item.quantity);
 
@@ -964,31 +835,30 @@ function viewOrder(index) {
                 <td>Rs. ${total.toFixed(2)}</td>
             </tr>
         `;
-
     });
 
     html += `
                 </tbody>
-
             </table>
-
         </div>
 
         <hr>
 
-        <p>Subtotal: Rs. ${order.subtotal.toFixed(2)}</p>
+        <p>Subtotal: Rs. ${Number(order.subtotal).toFixed(2)}</p>
 
-        <p>Discount: ${order.discountRate}% 
-        (Rs. ${order.discount.toFixed(2)})</p>
+        <p>
+            Discount: ${order.discountRate}%
+            (Rs. ${Number(order.discount).toFixed(2)})
+        </p>
 
-        <h4>Grand Total: Rs. ${order.grandTotal.toFixed(2)}</h4>
+        <h4>Grand Total: Rs. ${Number(order.grandTotal).toFixed(2)}</h4>
+
         <p>Cash Received: Rs. ${Number(order.cashReceived || 0).toFixed(2)}</p>
 
         <p>Balance: Rs. ${Number(order.balance || 0).toFixed(2)}</p>
     `;
 
     details.innerHTML = html;
-
 }
 
 
@@ -1008,18 +878,58 @@ function deleteOrder(index) {
 
     displayOrders();
 
-    document.getElementById("orderDetails").innerHTML =
-        "<p>Select an order to view its items.</p>";
+    let details = document.getElementById("orderDetails");
+
+    if (details) {
+        details.innerHTML = "<p>Select an order to view its items.</p>";
+    }
 
     updateDashboard();
-
 }
 
 
-// ORDER PAGE LOAD
+/* ================= PAGE LOAD ================= */
+
+// ITEM PAGE
+
+if (document.getElementById("itemTable")) {
+    displayItems();
+}
+
+
+// HOME PAGE
+
+if (
+    document.getElementById("BurgerMenu") ||
+    document.getElementById("DrinksMenu") ||
+    document.getElementById("FriesMenu")
+) {
+    displayMenu();
+}
+
+
+// CUSTOMER PAGE
+
+if (document.getElementById("customerTable")) {
+    displayCustomers();
+}
+
+
+// BILL PAGE
+
+if (document.getElementById("billItems")) {
+    loadBillCustomers();
+    displayBill();
+}
+
+
+// ORDER PAGE
 
 if (document.getElementById("orderTable")) {
-
     displayOrders();
-
 }
+
+
+// UPDATE DASHBOARD
+
+updateDashboard();
