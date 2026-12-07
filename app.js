@@ -1,4 +1,3 @@
-
 /* Login */
 
 function login() {
@@ -6,12 +5,25 @@ function login() {
     let passWord = document.getElementById("password").value;
 
     if (userName === "Admin1" && passWord === "1234admin*") {
-        window.location.assign("home.html");
+
+        Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Login Successful!",
+            showConfirmButton: false,
+            timer: 1500
+        }).then(() => {
+            window.location.assign("home.html");
+        });
+
     } else {
-        alert("Invalid Username or Password");
+        Swal.fire({
+            icon: "error",
+            title: "Login Failed!",
+            text: "Invalid Username or Password"
+        });
     }
 }
-
 
 /* Cart */
 
@@ -116,7 +128,14 @@ function saveItem() {
         !Number.isFinite(price) ||
         price <= 0
     ) {
-        alert("Please fill all fields correctly");
+       
+        Swal.fire({
+            position: "top-end",
+            icon: "warning",
+            title: "Please fill all fields correctly",
+            showConfirmButton: false,
+            timer: 1500
+        });
         return;
     }
 
@@ -297,7 +316,13 @@ function saveCustomer() {
     let address = document.getElementById("cusAddress").value.trim();
 
     if (id === "" || name === "" || phone === "" || address === "") {
-        alert("Please fill all fields!");
+       Swal.fire({
+            position: "top-end",
+            icon: "warning",
+            title: "Please fill all fields correctly",
+            showConfirmButton: false,
+            timer: 1500
+        });
         return;
     }
     let customers = getCustomers();
@@ -306,7 +331,14 @@ function saveCustomer() {
     });
 
     if (exists) {
-        alert("Customer ID already exists!");
+       
+        Swal.fire({
+            position: "top-end",
+            icon: "warning",
+            title: "Customer ID already exists!",
+            showConfirmButton: false,
+            timer: 1500
+        });
         return;
     }
 
@@ -498,7 +530,7 @@ function deleteBillItem(index) {
     }
     cart.splice(index, 1);
     localStorage.setItem("cart", JSON.stringify(cart));
-    
+
     displayBill();
     updateDashboard();
 }
@@ -613,7 +645,14 @@ function submitOrder() {
     let cashInput = document.getElementById("cashReceived");
     let cash = Number(cashInput.value);
     if (cashInput.value.trim() === "" || !Number.isFinite(cash) || cash <= 0) {
-        alert("Please enter cash received!");
+        
+         Swal.fire({
+            position: "top-end",
+            icon: "question",
+            title: "Please enter cash received!",
+            showConfirmButton: false,
+            timer: 1500
+        });
         return;
     }
 
@@ -676,7 +715,14 @@ function submitOrder() {
     // Clear cart
 
     localStorage.setItem("cart", JSON.stringify([]));
-    alert("Order Submitted Successfully!");
+   
+     Swal.fire({
+            position: "top-end",
+            icon: "success",
+            title: "Order Submitted Successfully!",
+            showConfirmButton: false,
+            timer: 1500
+        });
 
     // Reset bill form
 
